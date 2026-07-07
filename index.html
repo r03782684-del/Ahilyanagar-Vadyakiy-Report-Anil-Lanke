@@ -237,7 +237,80 @@
     <div class="section-header">
       <div class="section-title">
         <i class="fas fa-list-ol"></i>
+        <h3>जून २०२६ लाभार्थी तपशीलवार यादी</h3>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-success" id="btn-export-csv">
+          <i class="fas fa-file-excel"></i> Excel डाउनलोड
+        </button>
+        <button class="btn btn-primary" id="btn-print">
+          <i class="fas fa-print"></i> PDF प्रिंट
+        </button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <!-- Search Input -->
+        <div class="search-input-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-beneficiary" placeholder="रुग्णाचे नाव / रुग्णालय / आजार शोधा...">
+        </div>
+        
+        <!-- District Dropdown -->
+        <div class="select-wrapper">
+          <select id="filter-district">
+            <option value="">जिल्हा: सर्व</option>
+          </select>
+        </div>
+
+        <!-- Scheme Dropdown -->
+        <div class="select-wrapper">
+          <select id="filter-scheme">
+            <option value="">मदत प्रकार: सर्व</option>
+          </select>
+        </div>
+
+        <!-- Disease Dropdown -->
+        <div class="select-wrapper">
+          <select id="filter-disease">
+            <option value="">आजार: सर्व</option>
+          </select>
+        </div>
+        
+        <span id="filtered-count" style="font-weight: 700; color: var(--primary-navy);">एकूण: 0 रुग्ण</span>
+      </div>
+
+      <!-- Scrollable Table -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>अ.क्र.</th>
+              <th class="sortable" data-col="name">रुग्णाचे नाव <i class="fas fa-sort"></i></th>
+              <th class="sortable" data-col="district">जिल्हा <i class="fas fa-sort"></i></th>
+              <th class="sortable" data-col="scheme">मदत योजना/मार्ग <i class="fas fa-sort"></i></th>
+              <th class="sortable" data-col="disease">आजार / शस्त्रक्रिया <i class="fas fa-sort"></i></th>
+              <th>रुग्णालय <i class="fas fa-sort"></i></th>
+              <th>स्थिती</th>
+              <th class="sortable" data-col="amount" style="text-align: right;">मंजूर रक्कम (₹) <i class="fas fa-sort"></i></th>
+            </tr>
+          </thead>
+          <tbody id="beneficiary-table-body">
+            <!-- Table data dynamic injection -->
+          </tbody>
+        </table>
+      </div>
       
+      <!-- Table Footer / Count summary -->
+      <div class="table-footer">
+        <span>* टीप: सदर माहिती शिवसेना वैद्यकीय मदत कक्षाच्या अधिकृत रेकॉर्डवरून घेण्यात आली आहे.</span>
+        <strong id="filtered-total" style="font-size: 1rem; color: var(--primary-saffron)">एकूण मदत रक्कम: ₹0/-</strong>
+      </div>
+    </div>
+  </section>
+
   <!-- Photo Gallery Section -->
   <section style="background-color: #F8FAFC;">
     <div class="container">
@@ -279,9 +352,11 @@
           </div>
         </div>
 
-</div>
+
+      </div>
     </div>
   </section>
+
   <!-- Full Screen Lightbox Modal -->
   <div class="lightbox" id="lightbox-modal">
     <div class="lightbox-content">
@@ -290,6 +365,7 @@
       <div class="lightbox-caption">विवरण</div>
     </div>
   </div>
+
   <!-- Contact & Location Info Section -->
   <section class="container">
     <div class="section-header">
@@ -303,16 +379,19 @@
     <div class="contacts-grid" id="contacts-container">
       <!-- Contact Cards Dynamic Injection -->
     </div>
+
   </section>
+
   <!-- Footer Section -->
   <footer>
     <div class="container">
       <p><strong>शिवसेना वैद्यकीय मदत कक्ष © 2026</strong>. सर्व हक्क राखीव.</p>
       <p>संकल्पना व अंमलबजावणी: <strong>मा. श्री. अनिल चंद्रकांत लंके</strong> (जिल्हाप्रमुख, अहिल्यानगर दक्षिण)</p>
-      <p>अधिकृत ईमेल: <strong>anillanke007@gmail.com</strong></p>
+      <p>अधिकृत ईमेल: <strong>shivsenavaidyakiyahelp@gmail.com</strong></p>
       <p class="footer-tagline">"रुग्णसेवा हीच खरी लोकसेवा"</p>
     </div>
   </footer>
+
   <!-- External Library CDNs (ChartJS, XLSX for excel, and local JS) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
